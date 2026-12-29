@@ -32,7 +32,7 @@ nav a { color: inherit; text-decoration: none; }
 
 /* phones keep the invitation layout: same side branches, tighter text column */
 @media (max-width: 40rem) {
-  .hero { padding: 3.5rem 17vw 2rem; }
+  .hero { padding: 4.5rem 17vw 1rem; }
   .hero > :not(.branch) { position: relative; z-index: 1; }
   .hero h1 { font-size: 11vw; margin: .3em 0; }
   .hero h1 span { display: block; }
@@ -41,9 +41,13 @@ nav a { color: inherit; text-decoration: none; }
   .hero .button { padding: .7rem 1rem; font-size: 1rem; line-height: 1.3; }
   .countdown { gap: .6rem; margin-top: 1.2rem; }
   .countdown div { width: 5.5rem; padding: .5rem; }
-  .branch { height: auto; width: 36vw; }
-  .branch.left { top: auto; bottom: 0; left: -8vw; }
-  .branch.right { top: 2.6rem; bottom: auto; right: -8vw; }
+  .hero { min-height: 0; }
+  .branch { height: auto; width: 31vw; }
+  .branch.left, .branch.right { left: -7vw; }
+  /* the artwork is cut at its outer end: fade just that tip */
+  .branch.right { left: auto; right: -7vw; top: 2.6rem; bottom: auto; -webkit-mask-image: linear-gradient(transparent, #000 1.8rem); mask-image: linear-gradient(transparent, #000 1.8rem); }
+  /* ends just below the RSVP button, beside the countdown */
+  .branch.left { top: auto; bottom: 6.5rem; -webkit-mask-image: linear-gradient(#000 calc(100% - 1.8rem), transparent); mask-image: linear-gradient(#000 calc(100% - 1.8rem), transparent); }
 }
 
 section { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem; text-align: center; scroll-margin-top: 1rem; }
