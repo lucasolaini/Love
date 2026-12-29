@@ -33,8 +33,6 @@ section { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: ce
 .timeline time { font-family: var(--serif); font-size: 1.4rem; color: var(--rose); min-width: 4rem; }
 .timeline p { margin: 0; }
 
-.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
-.cards article { background: #fff; padding: 1.5rem; border-radius: 1rem; border-top: 3px solid var(--sage); }
 
 .button { display: inline-block; margin-top: 1.5rem; padding: .8rem 1.8rem; border: 1px solid var(--rose); border-radius: 2rem; background: var(--rose); color: #fff; font: 400 1rem Lato, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 .button.ghost { background: transparent; color: var(--rose); }
@@ -42,10 +40,10 @@ section { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: ce
 
 form { text-align: left; background: #fff; padding: 1.5rem; border-radius: 1rem; max-width: 30rem; margin: 1.5rem auto 0; }
 label { display: block; margin-bottom: 1rem; font-weight: 400; }
-input:not([type=radio]), select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem; border: 1px solid #d9cdbf; border-radius: .5rem; font: inherit; background: #fff; }
+input:not([type=radio], [type=checkbox]), select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem; border: 1px solid #d9cdbf; border-radius: .5rem; font: inherit; background: #fff; }
 fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 .choice { display: inline-block; margin-right: 1.2rem; }
-input[type=radio] { accent-color: var(--rose); }
+input[type=radio], input[type=checkbox] { accent-color: var(--rose); }
 form .button { width: 100%; }
 .hint { font-size: .85rem; margin-top: -.5rem; color: #756d66; }
 .error { color: #a32d2d; margin-bottom: 0; }

@@ -10,10 +10,15 @@ const error = document.getElementById("form-error");
 const syncFields = () => {
   const attending = form.elements.attending.value === "true";
   extra.hidden = !attending;
-  form.elements.menu.required = attending;
+  form.elements.children.disabled = !attending;
 };
 
-form.addEventListener("change", syncFields);
+form.addEventListener("change", ({ target }) => {
+  // vegetarian and vegan are mutually exclusive
+  if (target.name === "vegan" && target.checked) form.elements.vegetarian.checked = false;
+  if (target.name === "vegetarian" && target.checked) form.elements.vegan.checked = false;
+  syncFields();
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -33,7 +38,10 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify({
         full_name: data.get("full_name").trim(),
         attending,
-        menu: attending ? data.get("menu") : null,
+        children: attending ? Number(data.get("children") || 0) : 0,
+        vegetarian: attending && data.has("vegetarian"),
+        vegan: attending && data.has("vegan"),
+        celiac: attending && data.has("celiac"),
         allergens: attending ? text("allergens") : null,
         notes: text("notes"),
       }),
