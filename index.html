@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -121,59 +121,63 @@
           <input type="text" name="full_name" required minlength="2" maxlength="100" autocomplete="name">
         </label>
 
-        <fieldset class="field attendance">
+        <fieldset class="field">
           <legend class="question">Ci sarai?</legend>
-          <label><input type="radio" name="attending" value="true" required><span><i class="face yes" aria-hidden="true">🥳</i>Sì, ci sarò</span></label>
-          <label><input type="radio" name="attending" value="false"><span><i class="face no" aria-hidden="true">😢</i>Purtroppo no</span></label>
+          <div class="options">
+          <label class="check"><input type="radio" name="attending" value="true" required><span>Sì, ci sarò</span></label>
+          <label class="check"><input type="radio" name="attending" value="false"><span>Purtroppo no</span></label>
+          </div>
         </fieldset>
 
         <div id="attending-fields">
           <div class="field">
             <label class="question" for="children">Bambini con te</label>
             <div class="stepper">
+              <input type="number" id="children" name="children" min="0" max="10" value="0" inputmode="numeric" readonly>
               <button type="button" data-step="-1" aria-label="Togli un bambino">−</button>
-              <input type="number" id="children" name="children" min="0" max="10" value="0" readonly>
               <button type="button" data-step="1" aria-label="Aggiungi un bambino">+</button>
             </div>
           </div>
 
           <fieldset class="field">
             <legend class="question">Hai esigenze particolari sul menù?</legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="vegetarian" value="on"><span>Vegetariano</span></label>
-              <label class="chip"><input type="checkbox" name="vegan" value="on"><span>Vegano</span></label>
-              <label class="chip"><input type="checkbox" name="celiac" value="on"><span>Celiaco</span></label>
+            <div class="options">
+              <label class="check"><input type="checkbox" name="vegetarian" value="on"><span>Vegetariano</span></label>
+              <label class="check"><input type="checkbox" name="vegan" value="on"><span>Vegano</span></label>
+              <label class="check"><input type="checkbox" name="celiac" value="on"><span>Celiaco</span></label>
             </div>
           </fieldset>
 
           <fieldset class="field">
             <legend class="question">Hai allergie?</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="has_allergies" value="no" checked><span>No</span></label>
-              <label class="chip"><input type="radio" name="has_allergies" value="yes"><span>Sì</span></label>
+            <div class="options">
+              <label class="check"><input type="radio" name="has_allergies" value="no" checked><span>No</span></label>
+              <label class="check"><input type="radio" name="has_allergies" value="yes"><span>Sì</span></label>
             </div>
           </fieldset>
 
-          <fieldset class="field" id="allergy-fields" hidden disabled>
+          <div class="collapse" id="allergy-panel">
+            <fieldset id="allergy-fields" disabled>
             <legend class="question">Quali?</legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="allergen_list" value="glutine"><span>Glutine</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="crostacei"><span>Crostacei</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="uova"><span>Uova</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="pesce"><span>Pesce</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="arachidi"><span>Arachidi</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="soia"><span>Soia</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="latte"><span>Latte</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="frutta_a_guscio"><span>Frutta a guscio</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="sedano"><span>Sedano</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="senape"><span>Senape</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="sesamo"><span>Sesamo</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="solfiti"><span>Solfiti</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="lupini"><span>Lupini</span></label>
-              <label class="chip"><input type="checkbox" name="allergen_list" value="molluschi"><span>Molluschi</span></label>
+            <div class="options">
+              <label class="check"><input type="checkbox" name="allergen_list" value="glutine"><span>Glutine</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="crostacei"><span>Crostacei</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="uova"><span>Uova</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="pesce"><span>Pesce</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="arachidi"><span>Arachidi</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="soia"><span>Soia</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="latte"><span>Latte</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="frutta_a_guscio"><span>Frutta a guscio</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="sedano"><span>Sedano</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="senape"><span>Senape</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="sesamo"><span>Sesamo</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="solfiti"><span>Solfiti</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="lupini"><span>Lupini</span></label>
+              <label class="check"><input type="checkbox" name="allergen_list" value="molluschi"><span>Molluschi</span></label>
             </div>
             <input type="text" name="allergens" maxlength="500" placeholder="Altro (facoltativo)" aria-label="Altre allergie">
           </fieldset>
+          </div>
         </div>
 
         <label class="field">
@@ -197,6 +201,6 @@
     <p>Non vediamo l'ora di festeggiare con voi.</p>
   </footer>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

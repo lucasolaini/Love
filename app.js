@@ -7,6 +7,7 @@ const extra = document.getElementById("attending-fields");
 const thanks = document.getElementById("thanks");
 const error = document.getElementById("form-error");
 const allergyFields = document.getElementById("allergy-fields");
+const allergyPanel = document.getElementById("allergy-panel");
 const children = form.elements.children;
 const stepButtons = form.querySelectorAll("[data-step]");
 
@@ -34,7 +35,7 @@ const syncFields = () => {
   children.disabled = !attending;
 
   const hasAllergies = attending && form.elements.has_allergies.value === "yes";
-  allergyFields.hidden = !hasAllergies;
+  allergyPanel.classList.toggle("open", hasAllergies);
   allergyFields.disabled = !hasAllergies;
 };
 
