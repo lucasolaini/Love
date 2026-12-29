@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -119,12 +119,12 @@
         <label>Nome e cognome
           <input name="full_name" required minlength="2" maxlength="100" autocomplete="name">
         </label>
-        <fieldset>
+        <fieldset class="attendance">
           <legend>Ci sarai?</legend>
-          <label class="choice"><input type="radio" name="attending" value="true" required> Sì, ci sarò</label>
-          <label class="choice"><input type="radio" name="attending" value="false"> Purtroppo no</label>
+          <label><input type="radio" name="attending" value="true" required><span>Sì, ci sarò</span></label>
+          <label><input type="radio" name="attending" value="false"><span>Purtroppo no</span></label>
         </fieldset>
-        <div id="attending-fields" hidden>
+        <div id="attending-fields">
           <label>Bambini con te
             <input type="number" name="children" min="0" max="10" step="1" value="0" inputmode="numeric">
           </label>
@@ -137,9 +137,8 @@
           <label>Allergie particolari
             <textarea name="allergens" rows="2" maxlength="500" placeholder="Facoltativo, anche per i bambini"></textarea>
           </label>
-          <p class="hint">Le useremo solo per il menù, condividendole con il catering.</p>
         </div>
-        <label>Note
+        <label>Lasciaci un messaggio
           <textarea name="notes" rows="3" maxlength="1000" placeholder="Facoltativo"></textarea>
         </label>
         <button class="button" type="submit">Invia</button>
@@ -158,6 +157,6 @@
     <p>Non vediamo l'ora di festeggiare con voi.</p>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

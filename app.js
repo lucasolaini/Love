@@ -8,7 +8,8 @@ const thanks = document.getElementById("thanks");
 const error = document.getElementById("form-error");
 
 const syncFields = () => {
-  const attending = form.elements.attending.value === "true";
+  // visible until the guest explicitly declines
+  const attending = form.elements.attending.value !== "false";
   extra.hidden = !attending;
   form.elements.children.disabled = !attending;
 };
