@@ -28,7 +28,7 @@ stepButtons.forEach((button) =>
 const syncFields = () => {
   // visible until the guest explicitly declines
   const attending = form.elements.attending.value !== "false";
-  extra.hidden = !attending;
+  extra.classList.toggle("open", attending);
   children.disabled = !attending;
 
   const hasAllergies = attending && form.elements.has_allergies.value === "yes";
@@ -158,7 +158,7 @@ setInterval(updateCountdown, 60_000);
 const copyButton = document.getElementById("copy-iban");
 copyButton.addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(document.getElementById("iban").textContent.trim());
+    await navigator.clipboard.writeText(document.getElementById("iban").textContent.replace(/\s/g, ""));
     copyButton.textContent = "Copiato!";
   } catch {
     copyButton.textContent = "Selezionalo e copialo a mano";

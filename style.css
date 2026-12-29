@@ -26,7 +26,7 @@ nav a { color: inherit; text-decoration: none; }
 .top-left { top: -10px; left: -10px; }
 .bottom-right { bottom: -10px; right: -10px; transform: rotate(180deg); }
 
-section { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; scroll-margin-top: 4.5rem; }
+section { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem; text-align: center; scroll-margin-top: 4.5rem; }
 
 .timeline { list-style: none; padding: 0; text-align: left; max-width: 24rem; margin: 0 auto; }
 .timeline li { display: flex; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid #e8ddd0; }
@@ -62,28 +62,29 @@ input[name=attending][value=false]:checked + span { animation: sink 1s ease; }
 @keyframes hop { 30% { transform: translateY(-7px) rotate(-3deg); } 60% { transform: translateY(0) rotate(3deg); } 80% { transform: translateY(-3px); } }
 @keyframes sink { 40%, 65% { transform: translateY(5px) rotate(3deg); opacity: .5; } }
 
-/* allergy list slides open */
-.collapse { display: grid; grid-template-rows: 0fr; margin-bottom: 1.6rem; visibility: hidden; opacity: 0; transition: grid-template-rows .4s ease, opacity .3s, visibility .4s; }
-.collapse > fieldset { overflow: hidden; min-height: 0; }
-.collapse.open { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
-.field:has(+ .collapse) { margin-bottom: 1rem; }
+/* smooth open/close: the inner div is the grid item, so fieldsets never need to shrink */
+.collapse { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .5s ease, opacity .5s ease, visibility 0s .5s; }
+.collapse.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .5s ease, opacity .5s ease, visibility 0s; }
+.collapse > div { overflow: hidden; min-height: 0; padding: 0 4px; margin: 0 -4px; }
 
 form .button { width: 100%; margin-top: 0; }
 
 .countdown { display: flex; gap: 1rem; margin-top: 2rem; }
-.countdown div, .iban { background: #fff; border-radius: 1rem; border-top: 3px solid var(--sage); }
+.countdown div, .iban { background: #fff; border-radius: 1rem; }
+.countdown div, .iban, .photo, .map, form { border: 2px solid var(--rose); }
+.divider { display: block; width: min(100% - 3rem, 24rem); aspect-ratio: 10; margin: 1.5rem auto; }
 .countdown div { width: 7.5rem; padding: .8rem; }
 .countdown strong { display: block; font: 600 2.6rem/1.1 var(--serif); color: var(--rose); }
 .countdown span { text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--sage); }
 
 .when { font-family: var(--serif); font-size: 1.35rem; color: var(--rose); }
-.photo { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; margin: 1.5rem 0; border: 1px dashed var(--sage); border-radius: 1rem; overflow: hidden; color: var(--sage); }
+.photo { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; margin: 1.5rem 0; border-radius: 1rem; overflow: hidden; color: var(--sage); }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.map { display: block; width: 100%; height: 18rem; border: 0; border-radius: 1rem; }
+.map { display: block; width: 100%; height: 18rem; border-radius: 1rem; }
 
-.iban { max-width: 24rem; margin: 1.5rem auto 0; padding: 1.5rem; }
+.iban { max-width: 24rem; margin: 1.5rem auto 0; padding: 1.5rem .75rem; }
 .iban p { margin: .2rem; }
-#iban { font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
+#iban { font-size: clamp(.85rem, 4vw, 1.15rem); font-weight: 700; overflow-wrap: anywhere; }
 .iban .button { margin-top: 1rem; }
 
 .stepper { display: flex; gap: .5rem; }
