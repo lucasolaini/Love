@@ -92,10 +92,11 @@ form .button { width: 100%; margin-top: 0; }
 .stepper button { flex: none; width: 2.9rem; border: 1px solid var(--rose); border-radius: .7rem; background: #fff; color: var(--rose); font: 400 1.4rem/1 Lato, system-ui, sans-serif; cursor: pointer; touch-action: manipulation; transition: transform .15s, background .2s, color .2s; }
 .stepper button:active { transform: scale(.88); background: var(--rose); color: #fff; }
 .stepper button:disabled { opacity: .35; cursor: default; }
-.stepper input.bump { animation: bump .3s ease; }
-@keyframes bump { 50% { border-color: var(--rose); background: #f8ebe9; } }
 
-@media (prefers-reduced-motion: reduce) { input[name=attending] + span, .stepper input { animation: none !important; } .collapse { transition: none; } }
+.particle { position: fixed; z-index: 3; pointer-events: none; fill: var(--rose); }
+.particle.broken { fill: #8d8580; }
+
+@media (prefers-reduced-motion: reduce) { input[name=attending] + span { animation: none !important; } .collapse { transition: none; } }
 
 footer { text-align: center; padding: 3rem 1.5rem; font-family: var(--serif); font-size: 1.3rem; font-style: italic; }
 .sprig { width: 90px; height: 90px; transform: rotate(45deg); }

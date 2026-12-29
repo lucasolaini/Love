@@ -21,9 +21,6 @@ const syncStepper = () => {
 stepButtons.forEach((button) =>
   button.addEventListener("click", () => {
     button.dataset.step === "1" ? children.stepUp() : children.stepDown();
-    children.classList.remove("bump");
-    void children.offsetWidth; // restart the animation
-    children.classList.add("bump");
     syncStepper();
   }),
 );
@@ -46,6 +43,51 @@ form.addEventListener("change", ({ target }) => {
   if (target.name === "vegetarian" && target.checked) form.elements.vegan.checked = false;
   syncFields();
 });
+
+const HEART = "M12 21C5 15 1 11.5 1 6.8 1 3.5 3.5 1 6.5 1c2.3 0 4.3 1.3 5.5 3.4C13.2 2.3 15.2 1 17.5 1 20.5 1 23 3.5 23 6.8c0 4.7-4 8.2-11 14.2z";
+const BROKEN_HEART =
+  "M11 4.4C9.8 2.3 7.8 1 5.5 1 2.5 1 0 3.5 0 6.8c0 4.7 4 8.2 11 14.2l-2-5 3-4-3-3z" +
+  "M15 4.4C16.2 2.3 18.2 1 20.5 1 23.5 1 26 3.5 26 6.8c0 4.7-4 8.2-11 14.2l-2-5 3-4-3-3z";
+
+// hearts float up on "yes", broken hearts fall on "no"
+const burst = (origin, happy) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const { left, top, width, height } = origin.getBoundingClientRect();
+  const random = (min, max) => min + Math.random() * (max - min);
+
+  for (let i = 0; i < (happy ? 16 : 10); i++) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const size = random(12, 24);
+    path.setAttribute("d", happy ? HEART : BROKEN_HEART);
+    svg.setAttribute("viewBox", happy ? "0 0 24 22" : "0 0 26 22");
+    svg.setAttribute("width", size);
+    svg.setAttribute("height", size);
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("particle");
+    if (!happy) svg.classList.add("broken");
+    svg.append(path);
+    svg.style.left = `${left + width / 2 - size / 2}px`;
+    svg.style.top = `${top + height / 2 - size / 2}px`;
+    document.body.append(svg);
+
+    const x = random(-90, 90);
+    const y = happy ? random(-170, -60) : random(70, 160);
+    const spin = random(-50, 50);
+    svg.animate(
+      [
+        { transform: "translate(0, 0) scale(.4)", opacity: 1 },
+        { transform: `translate(${x * 0.7}px, ${y * 0.6}px) rotate(${spin / 2}deg) scale(1)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${x}px, ${y}px) rotate(${spin}deg) scale(.9)`, opacity: 0 },
+      ],
+      { duration: random(900, 1500), delay: random(0, 150), easing: "ease-out", fill: "backwards" },
+    ).onfinish = () => svg.remove();
+  }
+};
+
+form.querySelectorAll("[name=attending]").forEach((input) =>
+  input.addEventListener("change", () => burst(input, input.value === "true")),
+);
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
