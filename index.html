@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -77,6 +77,7 @@
     <svg class="divider" aria-hidden="true"><use href="#garland"/></svg>
 
     <section id="giornata">
+      <svg class="deco right" style="top:1rem" aria-hidden="true"><use href="#bouquet"/></svg>
       <h2>La giornata</h2>
       <ol class="timeline">
         <li><time>15:30</time><div><h3>Cerimonia</h3><p>Chiesa di San Giovanni Battista</p></div></li>
@@ -90,6 +91,8 @@
     <svg class="divider" aria-hidden="true"><use href="#garland"/></svg>
 
     <section id="cerimonia">
+      <svg class="deco left" style="top:0" aria-hidden="true"><use href="#bouquet"/></svg>
+      <svg class="deco right" style="top:55%" aria-hidden="true"><use href="#bouquet"/></svg>
       <h2>La cerimonia</h2>
       <p><strong>Chiesa di San Giovanni Battista</strong><br>Piazza della Parrocchia, 18026 Pieve di Teco (IM)</p>
       <p class="when">Venerdì 10 settembre 2027 · ore 15:30</p>
@@ -105,6 +108,8 @@
     <svg class="divider" aria-hidden="true"><use href="#garland"/></svg>
 
     <section id="location">
+      <svg class="deco right" style="top:0" aria-hidden="true"><use href="#bouquet"/></svg>
+      <svg class="deco left" style="top:55%" aria-hidden="true"><use href="#bouquet"/></svg>
       <h2>La location</h2>
       <p><strong>Borgo Fasceo</strong><br>Via Borgo Fasceo 1, 17037 Ortovero (SV)</p>
       <p class="when">Venerdì 10 settembre 2027 · dalle ore 18:00</p>
@@ -120,6 +125,7 @@
     <svg class="divider" aria-hidden="true"><use href="#garland"/></svg>
 
     <section id="regali">
+      <svg class="deco left" style="top:1rem" aria-hidden="true"><use href="#bouquet"/></svg>
       <h2>Regali</h2>
       <p>La vostra presenza è il regalo più bello. Se poi desiderate farci un pensiero, potete contribuire al nostro viaggio di nozze: ci aiuterete a costruire nuovi ricordi insieme.</p>
       <div class="iban">
@@ -133,6 +139,7 @@
     <svg class="divider" aria-hidden="true"><use href="#garland"/></svg>
 
     <section id="rsvp">
+      <svg class="deco right" style="top:0" aria-hidden="true"><use href="#bouquet"/></svg>
       <h2>RSVP</h2>
       <p>Una risposta per ogni adulto, entro il <strong>00 mese 2027</strong>.</p>
       <form id="rsvp-form">
@@ -213,9 +220,7 @@
         <p id="form-error" class="error" role="alert"></p>
       </form>
       <div id="thanks" hidden>
-        <h3>Grazie!</h3>
-        <p>La tua risposta è stata registrata.</p>
-        <button type="button" class="button ghost" id="again">Rispondi per un'altra persona</button>
+        <h3>Grazie per la risposta!</h3>
       </div>
     </section>
   </main>
@@ -225,6 +230,6 @@
     <p>Non vediamo l'ora di festeggiare con voi.</p>
   </footer>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

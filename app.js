@@ -125,22 +125,17 @@ form.addEventListener("submit", async (event) => {
       }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    // same page, without any trace of the RSVP form
+    document.querySelectorAll('a[href="#rsvp"], #rsvp > h2, #rsvp > p').forEach((el) => (el.hidden = true));
     form.hidden = true;
     thanks.hidden = false;
+    thanks.scrollIntoView({ block: "center" });
   } catch (err) {
     console.error(err);
     error.textContent = "Invio non riuscito. Riprova tra poco.";
   } finally {
     button.disabled = false;
   }
-});
-
-document.getElementById("again").addEventListener("click", () => {
-  form.reset();
-  syncFields();
-  syncStepper();
-  thanks.hidden = true;
-  form.hidden = false;
 });
 
 syncStepper();
