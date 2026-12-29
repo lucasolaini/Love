@@ -8,12 +8,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
-  <div class="intro" id="intro">
+  <div class="intro" id="intro" role="button" tabindex="0" aria-label="Apri l'invito">
+    <img class="branch left" src="images/branch-left.webp" alt="">
+    <img class="branch right" src="images/branch-right.webp" alt="">
+    <img class="sprig-top" src="images/cluster.webp?v=4" alt="">
+    <img class="sprig-bottom" src="images/berries.webp?v=4" alt="">
     <p>Questo invito è <strong>esclusivamente</strong> per te</p>
+    <span>Tocca per aprire</span>
   </div>
+  <noscript><style>.intro { display: none; }</style></noscript>
+  <script>
+    // inline, so the card can be opened even if app.js fails
+    history.scrollRestoration = "manual";
+    const intro = document.getElementById("intro");
+    const openInvite = () => intro.classList.add("open");
+    intro.addEventListener("click", openInvite);
+    intro.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && openInvite());
+  </script>
 
   <nav>
     <a href="#giornata">La giornata</a>
@@ -195,6 +209,6 @@
     <p>Non vediamo l'ora di festeggiare con voi.</p>
   </footer>
 
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

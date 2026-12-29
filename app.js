@@ -160,7 +160,3 @@ copyButton.addEventListener("click", async () => {
   }
   setTimeout(() => (copyButton.textContent = "Copia IBAN"), 2500);
 });
-
-// a tap skips the opening card
-const intro = document.getElementById("intro");
-intro.addEventListener("click", () => intro.classList.add("skip"));
