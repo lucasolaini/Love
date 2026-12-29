@@ -38,14 +38,24 @@ section { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: ce
 .button.ghost { background: transparent; color: var(--rose); }
 .button:disabled { opacity: .6; cursor: wait; }
 
-form { text-align: left; background: #fff; padding: 1.5rem; border-radius: 1rem; max-width: 30rem; margin: 1.5rem auto 0; }
-label { display: block; margin-bottom: 1rem; font-weight: 400; }
-input:not([type=radio], [type=checkbox]), select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem; border: 1px solid #d9cdbf; border-radius: .5rem; font: inherit; background: #fff; }
-fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
-.choice { display: inline-block; margin-right: 1.2rem; }
-input[type=radio], input[type=checkbox] { accent-color: var(--rose); }
-form .button { width: 100%; }
 .error { color: #a32d2d; margin-bottom: 0; }
+
+/* RSVP form: one type scale (body font, 1rem) for every control */
+form { text-align: left; background: #fff; padding: 1.5rem; border-radius: 1rem; max-width: 30rem; margin: 1.5rem auto 0; font: 400 1rem/1.4 Lato, system-ui, sans-serif; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.field { display: block; margin: 0 0 1.6rem; }
+.question { display: block; padding: 0; margin-bottom: .6rem; font-weight: 700; }
+form input[type=text], form textarea { display: block; width: 100%; padding: .7rem .9rem; border: 1px solid #d9cdbf; border-radius: .7rem; font: inherit; color: inherit; background: #fff; }
+.chips + input { margin-top: .8rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip, .attendance label { position: relative; }
+.chip input, .attendance input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span, .attendance span { display: flex; align-items: center; justify-content: center; border: 1px solid var(--rose); color: var(--rose); cursor: pointer; transition: background .2s, color .2s, transform .15s; }
+.chip span { padding: .5rem 1rem; border-radius: 2rem; }
+.chip span:active { transform: scale(.94); }
+.chip input:checked + span, .attendance input:checked + span { background: var(--rose); color: #fff; }
+input:focus-visible + span, .stepper button:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+form .button { width: 100%; margin-top: 0; }
 
 .countdown { display: flex; gap: 1rem; margin-top: 2rem; }
 .countdown div, .iban { background: #fff; border-radius: 1rem; border-top: 3px solid var(--sage); }
@@ -63,13 +73,31 @@ form .button { width: 100%; }
 #iban { font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
 .iban .button { margin-top: 1rem; }
 
-.attendance { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1.5rem 0 2rem; }
-.attendance legend { width: 100%; text-align: center; margin-bottom: .8rem; font: 600 2rem var(--serif); }
-.attendance label { position: relative; margin: 0; }
-.attendance input { position: absolute; opacity: 0; }
-.attendance span { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 4.5rem; padding: .8rem; text-align: center; border: 2px solid var(--rose); border-radius: 1rem; color: var(--rose); font: 600 1.4rem/1.2 var(--serif); cursor: pointer; }
-.attendance input:checked + span { background: var(--rose); color: #fff; }
-.attendance input:focus-visible + span { outline: 3px solid var(--sage); outline-offset: 2px; }
+.attendance { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.attendance span { position: relative; flex-direction: column; gap: .4rem; height: 100%; padding: 1.1rem .5rem; border-width: 2px; border-radius: 1rem; font-weight: 700; text-align: center; }
+.face { font-size: 2.4rem; line-height: 1; font-style: normal; }
+.attendance input:checked + span .yes { animation: party .8s ease; }
+.attendance input:checked + span .no { animation: droop 1.2s ease; }
+.attendance span::after { position: absolute; opacity: 0; pointer-events: none; font-size: 1.4rem; }
+.attendance input[value=true] + span::after { content: "🎉"; right: 12%; top: 30%; }
+.attendance input[value=false] + span::after { content: "💧"; right: 28%; top: 25%; }
+.attendance input[value=true]:checked + span::after { animation: fly .9s ease-out; }
+.attendance input[value=false]:checked + span::after { animation: tear 1.2s ease-in; }
+@keyframes party { 25% { transform: scale(1.5) rotate(-18deg); } 50% { transform: translateY(-10px) rotate(14deg); } 75% { transform: scale(1.2) rotate(-8deg); } }
+@keyframes droop { 35%, 70% { transform: translateY(8px) rotate(-12deg) scale(.85); } }
+@keyframes fly { 20% { opacity: 1; } 100% { opacity: 0; transform: translate(20px, -45px) rotate(30deg) scale(1.4); } }
+@keyframes tear { 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(45px); } }
+
+.stepper { display: flex; align-items: center; gap: .8rem; }
+.stepper button { width: 2.8rem; height: 2.8rem; border: 1px solid var(--rose); border-radius: 50%; background: #fff; color: var(--rose); font-size: 1.5rem; line-height: 1; cursor: pointer; transition: transform .15s, background .2s, color .2s; touch-action: manipulation; }
+.stepper button:active { transform: scale(.85); background: var(--rose); color: #fff; }
+.stepper button:disabled { opacity: .35; cursor: default; }
+.stepper input { width: 2.5rem; border: 0; padding: 0; text-align: center; font: 700 1.4rem Lato, system-ui, sans-serif; color: inherit; background: none; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { appearance: none; }
+.stepper input.bump { animation: bump .3s ease; }
+@keyframes bump { 50% { transform: scale(1.6); color: var(--rose); } }
+
+@media (prefers-reduced-motion: reduce) { .face, .stepper input, .attendance span::after { animation: none !important; } }
 
 footer { text-align: center; padding: 3rem 1.5rem; font-family: var(--serif); font-size: 1.3rem; font-style: italic; }
 .sprig { width: 90px; height: 90px; transform: rotate(45deg); }

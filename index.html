@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -116,31 +116,71 @@
       <h2>RSVP</h2>
       <p>Una risposta per ogni adulto, entro il <strong>00 mese 2027</strong>.</p>
       <form id="rsvp-form">
-        <label>Nome e cognome
-          <input name="full_name" required minlength="2" maxlength="100" autocomplete="name">
+        <label class="field">
+          <span class="question">Nome e cognome</span>
+          <input type="text" name="full_name" required minlength="2" maxlength="100" autocomplete="name">
         </label>
-        <fieldset class="attendance">
-          <legend>Ci sarai?</legend>
-          <label><input type="radio" name="attending" value="true" required><span>Sì, ci sarò</span></label>
-          <label><input type="radio" name="attending" value="false"><span>Purtroppo no</span></label>
+
+        <fieldset class="field attendance">
+          <legend class="question">Ci sarai?</legend>
+          <label><input type="radio" name="attending" value="true" required><span><i class="face yes" aria-hidden="true">🥳</i>Sì, ci sarò</span></label>
+          <label><input type="radio" name="attending" value="false"><span><i class="face no" aria-hidden="true">😢</i>Purtroppo no</span></label>
         </fieldset>
+
         <div id="attending-fields">
-          <label>Bambini con te
-            <input type="number" name="children" min="0" max="10" step="1" value="0" inputmode="numeric">
-          </label>
-          <fieldset>
-            <legend>Il tuo menù</legend>
-            <label class="choice"><input type="checkbox" name="vegetarian"> Vegetariano</label>
-            <label class="choice"><input type="checkbox" name="vegan"> Vegano</label>
-            <label class="choice"><input type="checkbox" name="celiac"> Celiaco</label>
+          <div class="field">
+            <label class="question" for="children">Bambini con te</label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Togli un bambino">−</button>
+              <input type="number" id="children" name="children" min="0" max="10" value="0" readonly>
+              <button type="button" data-step="1" aria-label="Aggiungi un bambino">+</button>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend class="question">Hai esigenze particolari sul menù?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="vegetarian" value="on"><span>Vegetariano</span></label>
+              <label class="chip"><input type="checkbox" name="vegan" value="on"><span>Vegano</span></label>
+              <label class="chip"><input type="checkbox" name="celiac" value="on"><span>Celiaco</span></label>
+            </div>
           </fieldset>
-          <label>Allergie particolari
-            <textarea name="allergens" rows="2" maxlength="500" placeholder="Facoltativo, anche per i bambini"></textarea>
-          </label>
+
+          <fieldset class="field">
+            <legend class="question">Hai allergie?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="has_allergies" value="no" checked><span>No</span></label>
+              <label class="chip"><input type="radio" name="has_allergies" value="yes"><span>Sì</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field" id="allergy-fields" hidden disabled>
+            <legend class="question">Quali?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="allergen_list" value="glutine"><span>Glutine</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="crostacei"><span>Crostacei</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="uova"><span>Uova</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="pesce"><span>Pesce</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="arachidi"><span>Arachidi</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="soia"><span>Soia</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="latte"><span>Latte</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="frutta_a_guscio"><span>Frutta a guscio</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="sedano"><span>Sedano</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="senape"><span>Senape</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="sesamo"><span>Sesamo</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="solfiti"><span>Solfiti</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="lupini"><span>Lupini</span></label>
+              <label class="chip"><input type="checkbox" name="allergen_list" value="molluschi"><span>Molluschi</span></label>
+            </div>
+            <input type="text" name="allergens" maxlength="500" placeholder="Altro (facoltativo)" aria-label="Altre allergie">
+          </fieldset>
         </div>
-        <label>Lasciaci un messaggio
+
+        <label class="field">
+          <span class="question">Lasciaci un messaggio</span>
           <textarea name="notes" rows="3" maxlength="1000" placeholder="Facoltativo"></textarea>
         </label>
+
         <button class="button" type="submit">Invia</button>
         <p id="form-error" class="error" role="alert"></p>
       </form>
@@ -157,6 +197,6 @@
     <p>Non vediamo l'ora di festeggiare con voi.</p>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
