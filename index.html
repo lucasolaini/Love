@@ -63,7 +63,7 @@
       <p class="when">Venerdì 10 settembre 2027 · ore 15:30</p>
       <div class="photo">
         <span>Foto in arrivo</span>
-        <img src="images/chiesa.jpg" alt="La chiesa di San Giovanni Battista" onerror="this.remove()">
+        <img src="images/chiesa.jpg" alt="La chiesa di San Giovanni Battista" onerror="if (this.src.endsWith('.jpg')) this.src = 'images/chiesa.webp'; else this.remove()">
       </div>
       <iframe class="map" title="Mappa: Chiesa di San Giovanni Battista" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://www.google.com/maps?q=Chiesa+di+San+Giovanni+Battista,+Piazza+della+Parrocchia,+18026+Pieve+di+Teco&amp;output=embed"></iframe>
@@ -80,7 +80,7 @@
       <p class="when">Venerdì 10 settembre 2027 · dalle ore 18:00</p>
       <div class="photo">
         <span>Foto in arrivo</span>
-        <img src="images/location.jpg" alt="Borgo Fasceo" onerror="this.remove()">
+        <img src="images/location.jpg" alt="Borgo Fasceo" onerror="if (this.src.endsWith('.jpg')) this.src = 'images/location.webp'; else this.remove()">
       </div>
       <iframe class="map" title="Mappa: Borgo Fasceo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://www.google.com/maps?q=Relais+Borgofasceo,+Via+Borgo+Fasceo+1,+17037+Ortovero&amp;output=embed"></iframe>
