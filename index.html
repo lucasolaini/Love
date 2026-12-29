@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Il nostro matrimonio</title>
+  <title>Luca &amp; Giulia · 10 settembre 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
@@ -43,8 +43,10 @@
 
   <nav>
     <a href="#giornata">La giornata</a>
+    <a href="#cerimonia">Cerimonia</a>
     <a href="#location">Location</a>
     <a href="#parcheggi">Parcheggi</a>
+    <a href="#regali">Regali</a>
     <a href="#rsvp">RSVP</a>
   </nav>
 
@@ -52,28 +54,52 @@
     <svg class="bouquet top-left"><use href="#bouquet"/></svg>
     <svg class="bouquet bottom-right"><use href="#bouquet"/></svg>
     <p class="eyebrow">Ci sposiamo</p>
-    <h1>Luca <span>&amp;</span> Nome</h1>
-    <p class="date">Sabato 00 mese 2027</p>
-    <p>Città</p>
+    <h1>Luca <span>&amp;</span> Giulia</h1>
+    <p class="date">Venerdì 10 settembre 2027</p>
+    <p>Pieve di Teco · Ortovero</p>
     <a class="button" href="#rsvp">Conferma la tua presenza</a>
+    <div class="countdown" id="countdown" aria-label="Tempo che manca al matrimonio">
+      <div><strong id="days">–</strong><span>giorni</span></div>
+      <div><strong id="hours">–</strong><span>ore</span></div>
+    </div>
   </header>
 
   <main>
     <section id="giornata">
       <h2>La giornata</h2>
       <ol class="timeline">
-        <li><time>15:30</time><div><h3>Cerimonia</h3><p>Nome della chiesa o del comune</p></div></li>
-        <li><time>17:00</time><div><h3>Aperitivo</h3><p>In giardino</p></div></li>
-        <li><time>19:30</time><div><h3>Cena</h3><p>Nella sala principale</p></div></li>
-        <li><time>22:30</time><div><h3>Taglio torta e festa</h3><p>Portate scarpe comode</p></div></li>
+        <li><time>15:30</time><div><h3>Cerimonia</h3><p>Chiesa di San Giovanni Battista</p></div></li>
+        <li><time>18:00</time><div><h3>Aperitivo</h3><p>Borgo Fasceo</p></div></li>
+        <li><time>20:00</time><div><h3>Cena</h3></div></li>
+        <li><time>22:30</time><div><h3>Festa e ballo</h3></div></li>
+        <li><time>02:00</time><div><h3>Fine dei festeggiamenti</h3></div></li>
       </ol>
+    </section>
+
+    <section id="cerimonia">
+      <h2>La cerimonia</h2>
+      <p><strong>Chiesa di San Giovanni Battista</strong><br>Piazza della Parrocchia, 18026 Pieve di Teco (IM)</p>
+      <p class="when">Venerdì 10 settembre 2027 · ore 15:30</p>
+      <div class="photo">
+        <span>Foto in arrivo</span>
+        <img src="images/chiesa.jpg" alt="La chiesa di San Giovanni Battista" onerror="this.remove()">
+      </div>
+      <iframe class="map" title="Mappa: Chiesa di San Giovanni Battista" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Chiesa+di+San+Giovanni+Battista,+Piazza+della+Parrocchia,+18026+Pieve+di+Teco&amp;output=embed"></iframe>
+      <a class="button ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa+di+San+Giovanni+Battista,+Piazza+della+Parrocchia,+18026+Pieve+di+Teco" target="_blank" rel="noopener">Apri in Maps</a>
     </section>
 
     <section id="location">
       <h2>La location</h2>
-      <p>Due righe sul posto e sul perché l'abbiamo scelto.</p>
-      <p><strong>Nome location</strong><br>Via Esempio 1, Città</p>
-      <a class="button ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">Apri in Maps</a>
+      <p><strong>Borgo Fasceo</strong><br>Via Borgo Fasceo 1, 17037 Ortovero (SV)</p>
+      <p class="when">Venerdì 10 settembre 2027 · dalle ore 18:00</p>
+      <div class="photo">
+        <span>Foto in arrivo</span>
+        <img src="images/location.jpg" alt="Borgo Fasceo" onerror="this.remove()">
+      </div>
+      <iframe class="map" title="Mappa: Borgo Fasceo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Relais+Borgofasceo,+Via+Borgo+Fasceo+1,+17037+Ortovero&amp;output=embed"></iframe>
+      <a class="button ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Relais+Borgofasceo,+Via+Borgo+Fasceo+1,+17037+Ortovero" target="_blank" rel="noopener">Apri in Maps</a>
     </section>
 
     <section id="parcheggi">
@@ -82,6 +108,17 @@
         <article><h3>In auto</h3><p>Uscita autostradale e indicazioni.</p></article>
         <article><h3>Parcheggio</h3><p>Dove lasciare l'auto e quanti posti ci sono.</p></article>
         <article><h3>Dormire</h3><p>Hotel e B&amp;B consigliati nei dintorni.</p></article>
+      </div>
+    </section>
+
+    <section id="regali">
+      <h2>Regali</h2>
+      <p>La vostra presenza è il regalo più bello. Se poi desiderate farci un pensiero, potete aiutarci a costruire i nostri prossimi ricordi insieme.</p>
+      <div class="iban">
+        <p class="eyebrow">IBAN</p>
+        <p id="iban">12345</p>
+        <p>Intestato a Luca e Giulia</p>
+        <button type="button" class="button ghost" id="copy-iban">Copia IBAN</button>
       </div>
     </section>
 

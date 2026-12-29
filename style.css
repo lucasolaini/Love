@@ -15,7 +15,7 @@ h2 { font-size: 2.4rem; }
 h3 { font-size: 1.5rem; margin: 0; }
 [hidden] { display: none !important; }
 
-nav { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; gap: 1.2rem; padding: .7rem .5rem; background: rgba(251,247,241,.93); font-size: .85rem; }
+nav { flex-wrap: wrap; position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; gap: .2rem .8rem; padding: .7rem .5rem; background: rgba(251,247,241,.93); font-size: .8rem; }
 nav a { color: inherit; text-decoration: none; }
 
 .hero { position: relative; overflow: hidden; min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6rem 1.5rem; }
@@ -26,7 +26,7 @@ nav a { color: inherit; text-decoration: none; }
 .top-left { top: -10px; left: -10px; }
 .bottom-right { bottom: -10px; right: -10px; transform: rotate(180deg); }
 
-section { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; scroll-margin-top: 3rem; }
+section { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; scroll-margin-top: 4.5rem; }
 
 .timeline { list-style: none; padding: 0; text-align: left; max-width: 24rem; margin: 0 auto; }
 .timeline li { display: flex; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid #e8ddd0; }
@@ -49,6 +49,22 @@ input[type=radio] { accent-color: var(--rose); }
 form .button { width: 100%; }
 .hint { font-size: .85rem; margin-top: -.5rem; color: #756d66; }
 .error { color: #a32d2d; margin-bottom: 0; }
+
+.countdown { display: flex; gap: 1rem; margin-top: 2rem; }
+.countdown div, .iban { background: #fff; border-radius: 1rem; border-top: 3px solid var(--sage); }
+.countdown div { width: 7.5rem; padding: .8rem; }
+.countdown strong { display: block; font: 600 2.6rem/1.1 var(--serif); color: var(--rose); }
+.countdown span { text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--sage); }
+
+.when { font-family: var(--serif); font-size: 1.35rem; color: var(--rose); }
+.photo { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; margin: 1.5rem 0; border: 1px dashed var(--sage); border-radius: 1rem; overflow: hidden; color: var(--sage); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.map { display: block; width: 100%; height: 18rem; border: 0; border-radius: 1rem; }
+
+.iban { max-width: 24rem; margin: 1.5rem auto 0; padding: 1.5rem; }
+.iban p { margin: .2rem; }
+#iban { font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
+.iban .button { margin-top: 1rem; }
 
 footer { text-align: center; padding: 3rem 1.5rem; font-family: var(--serif); font-size: 1.3rem; font-style: italic; }
 .sprig { width: 90px; height: 90px; transform: rotate(45deg); }
