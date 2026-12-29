@@ -1,0 +1,14 @@
+# environment and secrets
+.env
+.env.*
+
+# private data
+private/
+*.csv
+*.xlsx
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

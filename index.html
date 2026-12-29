@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Il nostro matrimonio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="flower">
+        <g fill="currentColor">
+          <ellipse cx="0" cy="-13" rx="8" ry="13"/>
+          <ellipse cx="0" cy="-13" rx="8" ry="13" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-13" rx="8" ry="13" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-13" rx="8" ry="13" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-13" rx="8" ry="13" transform="rotate(288)"/>
+        </g>
+        <circle r="6" fill="#d9a441"/>
+      </g>
+      <path id="leaf" d="M0 0 C10 -14 30 -14 42 0 C30 14 10 14 0 0Z"/>
+      <symbol id="bouquet" viewBox="0 0 220 220">
+        <path d="M0 40 C60 50 110 90 130 160 M20 0 C50 60 60 120 55 190" fill="none" stroke="#8a9a7b" stroke-width="2"/>
+        <g fill="#8a9a7b" opacity=".8">
+          <use href="#leaf" transform="translate(60 62) rotate(-20)"/>
+          <use href="#leaf" transform="translate(98 100) rotate(10)"/>
+          <use href="#leaf" transform="translate(56 120) rotate(30)"/>
+          <use href="#leaf" transform="translate(50 150) rotate(150)"/>
+        </g>
+        <use href="#flower" transform="translate(52 52) scale(1.7)" style="color:#d98c8c"/>
+        <use href="#flower" transform="translate(120 45) scale(1.1)" style="color:#ecc3bd"/>
+        <use href="#flower" transform="translate(42 118) scale(1)" style="color:#ecc3bd"/>
+        <use href="#flower" transform="translate(130 165) scale(.9)" style="color:#d98c8c"/>
+        <use href="#flower" transform="translate(56 192) scale(.6)" style="color:#d98c8c"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <nav>
+    <a href="#giornata">La giornata</a>
+    <a href="#location">Location</a>
+    <a href="#parcheggi">Parcheggi</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <header class="hero">
+    <svg class="bouquet top-left"><use href="#bouquet"/></svg>
+    <svg class="bouquet bottom-right"><use href="#bouquet"/></svg>
+    <p class="eyebrow">Ci sposiamo</p>
+    <h1>Luca <span>&amp;</span> Nome</h1>
+    <p class="date">Sabato 00 mese 2027</p>
+    <p>Città</p>
+    <a class="button" href="#rsvp">Conferma la tua presenza</a>
+  </header>
+
+  <main>
+    <section id="giornata">
+      <h2>La giornata</h2>
+      <ol class="timeline">
+        <li><time>15:30</time><div><h3>Cerimonia</h3><p>Nome della chiesa o del comune</p></div></li>
+        <li><time>17:00</time><div><h3>Aperitivo</h3><p>In giardino</p></div></li>
+        <li><time>19:30</time><div><h3>Cena</h3><p>Nella sala principale</p></div></li>
+        <li><time>22:30</time><div><h3>Taglio torta e festa</h3><p>Portate scarpe comode</p></div></li>
+      </ol>
+    </section>
+
+    <section id="location">
+      <h2>La location</h2>
+      <p>Due righe sul posto e sul perché l'abbiamo scelto.</p>
+      <p><strong>Nome location</strong><br>Via Esempio 1, Città</p>
+      <a class="button ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">Apri in Maps</a>
+    </section>
+
+    <section id="parcheggi">
+      <h2>Come arrivare e parcheggi</h2>
+      <div class="cards">
+        <article><h3>In auto</h3><p>Uscita autostradale e indicazioni.</p></article>
+        <article><h3>Parcheggio</h3><p>Dove lasciare l'auto e quanti posti ci sono.</p></article>
+        <article><h3>Dormire</h3><p>Hotel e B&amp;B consigliati nei dintorni.</p></article>
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <h2>RSVP</h2>
+      <p>Una risposta per persona, entro il <strong>00 mese 2027</strong>.</p>
+      <form id="rsvp-form">
+        <label>Nome e cognome
+          <input name="full_name" required minlength="2" maxlength="100" autocomplete="name">
+        </label>
+        <fieldset>
+          <legend>Ci sarai?</legend>
+          <label class="choice"><input type="radio" name="attending" value="true" required> Sì, ci sarò</label>
+          <label class="choice"><input type="radio" name="attending" value="false"> Purtroppo no</label>
+        </fieldset>
+        <div id="attending-fields" hidden>
+          <label>Menu
+            <select name="menu">
+              <option value="">Scegli…</option>
+              <option value="carne">Carne</option>
+              <option value="pesce">Pesce</option>
+              <option value="vegetariano">Vegetariano</option>
+              <option value="vegano">Vegano</option>
+              <option value="bambino">Bambino</option>
+            </select>
+          </label>
+          <label>Allergie o intolleranze
+            <input name="allergens" maxlength="500" placeholder="Facoltativo">
+          </label>
+          <p class="hint">Le useremo solo per il menu, condividendole con il catering.</p>
+        </div>
+        <label>Note
+          <textarea name="notes" rows="3" maxlength="1000" placeholder="Facoltativo"></textarea>
+        </label>
+        <button class="button" type="submit">Invia</button>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+      <div id="thanks" hidden>
+        <h3>Grazie!</h3>
+        <p>La tua risposta è stata registrata.</p>
+        <button type="button" class="button ghost" id="again">Rispondi per un'altra persona</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <svg class="sprig"><use href="#bouquet"/></svg>
+    <p>Non vediamo l'ora di festeggiare con voi.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
