@@ -160,3 +160,20 @@ copyButton.addEventListener("click", async () => {
   }
   setTimeout(() => (copyButton.textContent = "Copia IBAN"), 2500);
 });
+
+// keep the menu in step with the scroll position
+const menu = document.querySelector("nav");
+const menuLinks = [...menu.querySelectorAll("a")];
+const menuTargets = menuLinks.map((link) => document.querySelector(link.hash));
+
+const syncMenu = () => {
+  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  const current = atBottom
+    ? menuTargets.at(-1)
+    : menuTargets.findLast((section) => section.getBoundingClientRect().top <= innerHeight * 0.4);
+  menu.classList.toggle("scrolled", scrollY > 10);
+  menuLinks.forEach((link, i) => link.classList.toggle("current", menuTargets[i] === current));
+};
+addEventListener("scroll", syncMenu, { passive: true });
+addEventListener("resize", syncMenu);
+syncMenu();
