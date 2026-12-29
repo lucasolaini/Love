@@ -140,16 +140,6 @@ form.addEventListener("submit", async (event) => {
 
 syncStepper();
 
-const WEDDING = new Date("2027-09-10T15:30:00+02:00");
-
-const updateCountdown = () => {
-  const hours = Math.max(0, Math.floor((WEDDING - Date.now()) / 3_600_000));
-  document.getElementById("days").textContent = Math.floor(hours / 24);
-  document.getElementById("hours").textContent = hours % 24;
-};
-updateCountdown();
-setInterval(updateCountdown, 60_000);
-
 const copyButton = document.getElementById("copy-iban");
 copyButton.addEventListener("click", async () => {
   try {
