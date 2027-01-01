@@ -177,3 +177,7 @@ const syncMenu = () => {
 addEventListener("scroll", syncMenu, { passive: true });
 addEventListener("resize", syncMenu);
 syncMenu();
+
+// fetch the maps in the background while the opening card is showing
+const loadMaps = () => document.querySelectorAll(".map").forEach((map) => (map.loading = "eager"));
+document.readyState === "complete" ? loadMaps() : addEventListener("load", loadMaps);

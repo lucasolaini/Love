@@ -14,7 +14,6 @@ body { margin: 0; background: radial-gradient(ellipse at 50% 30%, #fffaf9, #fdf1
 h1, h2, h3 { font-weight: 400; line-height: 1.15; }
 h1 { font-size: clamp(2.8rem, 9vw, 5rem); margin: .4em 0; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); }
 h2 { font: 400 3.4rem/1.2 var(--script); color: var(--gold); margin: .2em 0 .5em; }
-#rsvp h2 { font: 400 2.6rem/1.2 var(--serif); letter-spacing: .15em; }
 h3 { font-size: 1.5rem; margin: 0; color: var(--gold-dark); }
 [hidden] { display: none !important; }
 
@@ -58,7 +57,7 @@ section { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem; text-align: ce
 
 .timeline { list-style: none; padding: 0; text-align: left; max-width: 24rem; margin: 0 auto; }
 .timeline li { display: flex; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.timeline time { font-family: var(--serif); font-size: 1.4rem; color: var(--accent); min-width: 4rem; }
+.timeline time { line-height: 1.75rem; color: var(--accent); min-width: 4rem; }
 .timeline p { margin: 0; }
 
 
@@ -107,15 +106,17 @@ form .button { width: 100%; margin-top: 0; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, var(--gold) 0 9px, transparent 9px 17px); }
 .divider img { width: 2.8rem; }
 
-.when { font-family: var(--serif); font-size: 1.35rem; color: var(--accent); }
+.address, .when { margin: .3rem 0; }
+.when { color: var(--accent); }
 .photo { position: relative; width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; margin: 1.5rem 0; border-radius: 1rem; overflow: hidden; color: var(--gold); }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.map { display: block; width: 1px; min-width: 100%; max-width: 100%; height: 18rem; border: 0; border-radius: 1rem; }
+.map { display: block; width: 1px; min-width: 100%; max-width: 100%; height: 18rem; border: 0; border-radius: 1rem; background: #f6ece6; }
 
 .iban { max-width: 24rem; margin: 1.5rem auto 0; padding: 1.5rem .75rem; }
 .iban p { margin: .2rem; }
+#iban a { color: inherit; text-decoration: none; }
 .iban strong { font-weight: 700; }
-#iban { font-size: clamp(.85rem, 4vw, 1.15rem); font-weight: 700; overflow-wrap: anywhere; }
+#iban { font-size: min(1.2rem, 4.9vw); font-weight: 700; overflow-wrap: anywhere; }
 .iban .button { margin-top: 1rem; }
 
 .stepper { display: flex; gap: .5rem; }
